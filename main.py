@@ -1,30 +1,26 @@
 #!/usr/bin/env python3
-"""Publish the committed front page as the entry image.
+"""Publish the committed 6 December 2026 front page to the output directory."""
 
-The page is drawn ahead of time and committed as ``entry.png``. At run time
-this program only stages those exact bytes, so every run is deterministic.
-"""
 import os
-import sys
 from pathlib import Path
-
-IMAGE_NAME = "entry.png"
-FALLBACK_OUT = "/output"
-
-
-def render_target() -> Path:
-    root = Path(os.environ.get("MAKEFUN_OUT", FALLBACK_OUT))
-    return root / IMAGE_NAME
+import shutil
+import sys
 
 
-def main() -> int:
-    source = Path(__file__).resolve().with_name(IMAGE_NAME)
-    target = render_target()
+SOURCE = Path(__file__).resolve().with_name("entry.png")
+
+
+def output_path():
+    root = Path(os.environ.get("MAKEFUN_OUT", "/output"))
+    return root / "entry.png"
+
+
+def main():
+    target = output_path()
     target.parent.mkdir(parents=True, exist_ok=True)
-    payload = source.read_bytes()
-    target.write_bytes(payload)
+    shutil.copyfile(SOURCE, target)
     os.chmod(target, 0o644)
-    print(f"wrote {target} ({len(payload)} bytes)")
+    print(f"wrote {target} ({target.stat().st_size} bytes)")
     return 0
 
 
