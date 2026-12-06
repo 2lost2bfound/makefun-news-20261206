@@ -1,0 +1,14 @@
+Build the make.fun entry for bounty news-image-20261206 in this repo.
+
+Context: make.fun judges a program entry for "Sum up 6 December's world news in one image".
+The program must write one image to /output/entry.png at run time, with no network.
+
+Scaffold task:
+1. Keep main.py copying entry.png (repo root) to /output/entry.png, chmod 0644,
+   deterministic bytes, MAKEFUN_OUT as local override only.
+2. Run it twice with MAKEFUN_OUT set to two temp dirs; confirm identical sha256.
+3. Confirm entry.png is PNG, <= 1 MiB, <= 1024x1024.
+4. Keep LICENSE (MIT) and README.md with the three live make.fun badges.
+5. Commit with the message "make.fun news-image-20261206 scaffold".
+
+Do not add network calls or dependencies beyond the Python standard library (and Pillow only for the image build).
